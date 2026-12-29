@@ -1,0 +1,14 @@
+name = "my-personal-site"
+main = "worker.js"
+compatibility_date = "2025-03-01"
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+GITHUB_REPOSITORY = "dbou-family/my_personal_site"
+GITHUB_FILE_PATH = "reservations-reveillon-2027.json"
+ALLOWED_ORIGINS = "https://my-personal-site.dbou-family.workers.dev"

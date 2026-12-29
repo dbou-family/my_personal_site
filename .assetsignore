@@ -1,0 +1,4 @@
+.git/
+worker.js
+wrangler.toml
+reservations-reveillon-2027.json
