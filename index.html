@@ -329,6 +329,19 @@
   .custom-form { display: grid; gap: 10px; }
   .custom-form label { margin: 0; }
   .custom-form button { justify-self: start; }
+  .finish-area { margin-top: 20px; text-align: center; }
+  dialog {
+    width: min(520px, 92vw); max-height: 85vh; overflow: auto;
+    background: var(--bg-mid); color: var(--text); border: 1px solid var(--gold);
+    border-radius: 16px; padding: 22px;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.65); }
+  dialog textarea {
+    width: 100%; background: var(--bg-deep); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+  }
+  .dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .dialog-actions a { color: var(--gold); }
 
   .status {
     font-size: 0.82rem;
@@ -458,7 +471,23 @@
   </div>
 
   <div id="menu"></div>
+  <div class="finish-area">
+    <button type="button" id="finish">Terminer la visite</button>
+  </div>
 </main>
+
+<dialog id="save-dialog" aria-labelledby="save-title">
+  <h2 id="save-title">Sauvegarder sur GitHub ?</h2>
+  <p>Pour partager les réservations, copiez les données puis collez-les dans le fichier GitHub. Confirmez ensuite la modification sur GitHub.</p>
+  <textarea id="save-json" rows="8" readonly aria-label="Données à publier sur GitHub"></textarea>
+  <p id="save-feedback" role="status"></p>
+  <div class="dialog-actions">
+    <button type="button" id="copy-data">Copier les données</button>
+    <a href="https://github.com/dbou-family/my_personal_site/edit/main/reservations-reveillon-2027.json" target="_blank" rel="noopener noreferrer">Ouvrir le fichier GitHub</a>
+    <button type="button" id="published">J’ai publié sur GitHub</button>
+    <button type="button" class="secondary" id="close-dialog">Fermer</button>
+  </div>
+</dialog>
 
 <p id="message" role="status"></p>
 
@@ -485,6 +514,41 @@
   const storageKey = "reveillon-2027-reservations-v1";
   const dataUrl = "https://raw.githubusercontent.com/dbou-family/my_personal_site/main/reservations-reveillon-2027.json";
   const backupStatus = document.getElementById("backup-status");
+  const saveDialog = document.getElementById("save-dialog");
+  const saveJson = document.getElementById("save-json");
+  const saveFeedback = document.getElementById("save-feedback");
+  document.getElementById("finish").addEventListener("click", () => {
+    saveJson.value = JSON.stringify({ version: 1, reservations: { ...reservations }, notes: { ...notes }, customItems: [...customItems] }, null, 2);
+    saveFeedback.textContent = "";
+    saveDialog.showModal();
+  });
+  document.getElementById("close-dialog").addEventListener("click", () => saveDialog.close());
+  document.getElementById("published").addEventListener("click", () => {
+    if (saveJson.value !== JSON.stringify({ version: 1, reservations: { ...reservations }, notes: { ...notes }, customItems: [...customItems] }, null, 2)) {
+      saveFeedback.textContent = "Les données ont changé. Fermez ce dialogue et recommencez la publication.";
+      return;
+    }
+    localChanges.clear();
+    saveLocally();
+    saveDialog.close();
+    backupStatus.textContent = "Publication confirmée. Vous pouvez fermer la page.";
+  });
+  document.getElementById("copy-data").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(saveJson.value);
+      saveFeedback.textContent = "Données copiées. Ouvrez le fichier GitHub, remplacez son contenu et validez la modification.";
+    } catch {
+      saveJson.focus();
+      saveJson.select();
+      saveFeedback.textContent = "Copiez le texte sélectionné, puis collez-le dans le fichier GitHub.";
+    }
+  });
+  window.addEventListener("beforeunload", event => {
+    if (localChanges.size) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
   function snapshot() {
     return { version: 1, reservations: { ...reservations }, notes: { ...notes }, customItems: [...customItems], localChanges: [...localChanges] };
   }
