@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réveillon du Jour de l'An 2027 : réservez votre plat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0b1021;
+    --bg-mid: #161f3d;
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-hover: rgba(255, 255, 255, 0.1);
+    --surface-reserved: rgba(212, 175, 55, 0.12);
+    --text: #f8f5ee;
+    --muted: #b4bcd4;
+    --gold: #f0cf65;
+    --gold-dark: #c99d2e;
+    --gold-soft: rgba(240, 207, 101, 0.25);
+    --border: rgba(240, 207, 101, 0.25);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --success: #7ee0a8;
+    --danger: #ff9494;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top center, #1e284d 0%, var(--bg-deep) 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Étoiles / paillettes en arrière-plan */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 15% 20%, rgba(255, 230, 150, 0.6) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 15%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+      radial-gradient(2px 2px at 40% 35%, rgba(240, 207, 101, 0.4) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 65% 60%, rgba(255, 230, 150, 0.5) 50%, transparent 100%),
+      radial-gradient(2px 2px at 25% 75%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+      radial-gradient(2.5px 2.5px at 88% 82%, rgba(240, 207, 101, 0.5) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 10% 50%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+    background-size: 320px 320px;
+    pointer-events: none;
+    z-index: 0;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.45; }
+    100% { opacity: 0.9; }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 0 60px;
+  }
+
+  /* Décorations de réveillon */
+  .party-lights {
+    height: 34px;
+    margin: -20px auto 18px;
+    max-width: 650px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    position: relative;
+  }
+  .party-lights::before {
+    content: "";
+    position: absolute;
+    left: 3%; right: 3%; top: 3px;
+    height: 18px;
+    border-top: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+  }
+  .party-lights span {
+    position: relative;
+    z-index: 1;
+    width: 10px; height: 14px;
+    margin-top: 5px;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--bulb);
+    box-shadow: 0 0 14px 4px var(--bulb-glow);
+    animation: blink 1.8s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+  @keyframes blink { from { opacity: .48; transform: scale(.85); } to { opacity: 1; transform: scale(1.12); } }
+  .party-scene {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 0 24px;
+  }
+  .party-card {
+    min-height: 126px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(240,207,101,.3);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(32,42,79,.75));
+    box-shadow: 0 9px 24px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.1);
+  }
+  .party-card::after {
+    content: "✦  ·  ✧";
+    position: absolute; top: 8px; right: 10px;
+    color: rgba(255,239,184,.75); font-size: .75rem; letter-spacing: .3em;
+  }
+  .party-emoji {
+    font-size: 3.6rem;
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.35));
+    animation: floaty 2.8s ease-in-out infinite;
+  }
+  .party-card:nth-child(even) .party-emoji { animation-delay: -1.4s; }
+  @keyframes floaty { 0%,100% { transform: translateY(3px) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+  .party-caption { position:absolute; bottom:8px; left:8px; right:8px; text-align:center; font-size:.72rem; color:#e4e9fa; }
+  .toast-banner {
+    margin: 0 0 22px; padding: 11px 16px;
+    text-align:center; color:#fff1c5; font-size:.88rem;
+    border:1px dashed rgba(240,207,101,.42); border-radius:12px;
+    background:rgba(240,207,101,.07);
+  }
+  @media (max-width: 520px) {
+    .party-scene { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .party-card { min-height: 112px; }
+    .party-emoji { font-size: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  }
+
+  /* En-tête festif */
+  header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    background: rgba(240, 207, 101, 0.08);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin: 0.1em 0;
+    background: linear-gradient(135deg, #fff6d6 0%, #f0cf65 45%, #c99d2e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    max-width: 540px;
+    margin: 10px auto 0;
+    font-size: 0.98rem;
+  }
+
+  /* Carte de sélection */
+  .card {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+  }
+
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(11, 16, 33, 0.85);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+
+  .notice {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 12px 0 0;
+  }
+
+  /* Barre de progression */
+  .progress-wrap {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), #fff3c4);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Catégories du menu */
+  .category-section {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 0 0 10px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px dashed var(--border-subtle);
+    border-radius: 10px;
+    flex-wrap: wrap;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  li:last-child { border-bottom: none; }
+  li:hover { background: var(--surface-hover); }
+
+  li.reserved {
+    background: var(--surface-reserved);
+    border: 1px solid rgba(240, 207, 101, 0.25);
+    margin: 4px 0;
+  }
+
+  .dish-name {
+    font-weight: 500;
+    font-size: 0.98rem;
+  }
+
+  .right-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .dish-content { flex: 1 1 190px; min-width: 0; }
+  .dish-note { margin: 6px 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+  .note-editor { margin-top: 6px; color: var(--muted); font-size: .84rem; }
+  .note-editor summary { cursor: pointer; color: var(--gold); }
+  .note-editor textarea, .custom-form input, .custom-form textarea {
+    width: 100%; margin-top: 6px; padding: 9px 11px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--bg-deep); color: var(--text);
+    font: inherit; resize: vertical;
+  }
+  .note-editor button { margin-top: 6px; }
+  .custom-form { display: grid; gap: 10px; }
+  .custom-form label { margin: 0; }
+  .custom-form button { justify-self: start; }
+
+  .status {
+    font-size: 0.82rem;
+    color: var(--success);
+    font-weight: 500;
+  }
+
+  .status.taken {
+    color: var(--gold);
+  }
+
+  /* Boutons */
+  button {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #f3d778 0%, #c99d2e 100%);
+    color: #16140c;
+    box-shadow: 0 4px 12px rgba(201, 157, 46, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(240, 207, 101, 0.4);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  button:disabled {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--muted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  button.secondary {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid rgba(255, 148, 148, 0.5);
+    box-shadow: none;
+  }
+
+  button.secondary:hover:not(:disabled) {
+    background: rgba(255, 148, 148, 0.12);
+    box-shadow: none;
+  }
+
+  /* Notification en bas */
+  #message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-height: 1.4em;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(20, 28, 56, 0.95);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.92rem;
+    font-weight: 500;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  #message.visible { opacity: 1; }
+
+  @media (max-width: 520px) {
+    .category-section, .card { padding: 16px; }
+    li { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .right-group { width: 100%; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="party-lights" aria-hidden="true">
+    <span style="--bulb:#ff708d;--bulb-glow:rgba(255,112,141,.55);--delay:-.2s"></span><span style="--bulb:#ffe071;--bulb-glow:rgba(255,224,113,.55);--delay:-1s"></span><span style="--bulb:#7ee0a8;--bulb-glow:rgba(126,224,168,.5);--delay:-.5s"></span><span style="--bulb:#8bbaff;--bulb-glow:rgba(139,186,255,.55);--delay:-1.4s"></span><span style="--bulb:#ff9ee2;--bulb-glow:rgba(255,158,226,.5);--delay:-.8s"></span><span style="--bulb:#ffe071;--bulb-glow:rgba(255,224,113,.55);--delay:-1.7s"></span><span style="--bulb:#7ee0a8;--bulb-glow:rgba(126,224,168,.5);--delay:-.3s"></span>
+  </div>
+  <header>
+    <div class="badge">✨ Bonne Année 2027 ✨</div>
+    <h1>Réveillon du Jour de l'An</h1>
+    <p class="subtitle">Choisissez le plat que vous apportez. Un plat réservé ne peut plus être pris par quelqu'un d'autre.</p>
+  </header>
+
+  <section class="party-scene" aria-label="Petites scènes amusantes du réveillon">
+    <div class="party-card"><span class="party-emoji" aria-hidden="true">🕺</span><span class="party-caption">Le roi de la piste</span></div>
+    <div class="party-card"><span class="party-emoji" aria-hidden="true">🥂</span><span class="party-caption">Tchin tchin les amis !</span></div>
+    <div class="party-card"><span class="party-emoji" aria-hidden="true">🦄</span><span class="party-caption">Invité surprise féerique</span></div>
+    <div class="party-card"><span class="party-emoji" aria-hidden="true">🪩</span><span class="party-caption">Jusqu’au bout de la nuit</span></div>
+  </section>
+  <p class="toast-banner">🎉 Paillettes, bons petits plats et fous rires au programme. Que la fête commence ! 🎊</p>
+
+  <div class="card">
+    <label for="guest">🥂 Qui apporte ?</label>
+    <select id="guest">
+      <option value="">-- Sélectionnez votre nom --</option>
+      <option value="Pat et Zabeth">Pat et Zabeth</option>
+      <option value="David et Delphine">David et Delphine</option>
+      <option value="Marie et Romain">Marie et Romain</option>
+      <option value="Tata Lulu">Tata Lulu</option>
+    </select>
+    <p class="notice">Sélectionnez votre nom, puis réservez le plat dans la liste ci-dessous. Pour annuler une réservation, cliquez sur « Annuler » à côté du plat.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Plats réservés</span>
+        <span id="progress-text">0 / 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu"></div>
+</main>
+
+<p id="message" role="status"></p>
+
+<script>
+  const categories = [
+    { icon: "🍾", title: "Boissons", items: ["Punch de Noël", "Vin blanc", "Vin rouge", "Champagne", "Bière", "Boisson pour enfant"] },
+    { icon: "🥂", title: "Apéritif", items: ["Toast", "Pain d'épices", "Foie gras", "Confit d'oignon", "Feuilletés divers et variés", "Bouchée d'escargot", "Œuf de lumpe", "Monster Munch", "Apéricube"] },
+    { icon: "🍲", title: "Entrées", items: ["Cassolette veloutée potimarron au cognac", "Saumon"] },
+    { icon: "🍽️", title: "Plats", items: ["Filet mignon sauce morille", "Gratin dauphinois"] },
+    { icon: "🧀", title: "Fromage", items: ["Plateau de fromage"] },
+    { icon: "🍰", title: "Desserts", items: ["Bûche glacée", "Salade de fruits au rhum"] }
+  ];
+  const totalDishes = categories.reduce((sum, cat) => sum + cat.items.length, 0);
+  const reservations = Object.create(null);
+  const notes = Object.create(null);
+  const drafts = Object.create(null);
+  const customItems = [];
+  const guestSelect = document.getElementById("guest");
+  const menu = document.getElementById("menu");
+  const message = document.getElementById("message");
+  const progressText = document.getElementById("progress-text");
+  const progressFill = document.getElementById("progress-fill");
+  let msgTimer = null;
+  function showMessage(text) {
+    message.textContent = text;
+    message.classList.add("visible");
+    clearTimeout(msgTimer);
+    msgTimer = setTimeout(() => message.classList.remove("visible"), 3500);
+  }
+  function updateProgress() {
+    const count = Object.keys(reservations).length;
+    const total = totalDishes + customItems.length;
+    progressText.textContent = `${count} / ${total}`;
+    progressFill.style.width = `${Math.round((count / total) * 100)}%`;
+  }
+  function render() {
+    const current = guestSelect.value;
+    menu.innerHTML = "";
+    [...categories, { icon: "🎁", title: "Autres idées", items: customItems }].forEach(cat => {
+      const section = document.createElement("section");
+      section.className = "category-section";
+      const h2 = document.createElement("h2");
+      h2.textContent = `${cat.icon} ${cat.title}`;
+      section.appendChild(h2);
+      const ul = document.createElement("ul");
+      cat.items.forEach(dish => {
+        const li = document.createElement("li");
+        const owner = reservations[dish];
+        const isMine = owner === current && current !== "";
+        if (owner) li.classList.add("reserved");
+        const name = document.createElement("span");
+        name.className = "dish-name";
+        name.textContent = dish;
+        const content = document.createElement("div");
+        content.className = "dish-content";
+        content.appendChild(name);
+        if (owner && notes[dish]) {
+          const note = document.createElement("p");
+          note.className = "dish-note";
+          note.textContent = "💬 " + notes[dish];
+          content.appendChild(note);
+        }
+        if (!owner || isMine) {
+          const editor = document.createElement("details");
+          editor.className = "note-editor";
+          const summary = document.createElement("summary");
+          summary.textContent = isMine ? "Modifier mon message" : "Ajouter un message (facultatif)";
+          const input = document.createElement("textarea");
+          input.rows = 2;
+          input.maxLength = 500;
+          input.placeholder = "Ex. : fait maison, sans alcool…";
+          input.setAttribute("aria-label", "Message pour " + dish);
+          input.value = isMine ? (notes[dish] || "") : (drafts[dish] || "");
+          input.addEventListener("input", () => { drafts[dish] = input.value; });
+          editor.append(summary, input);
+          if (isMine) {
+            const save = document.createElement("button");
+            save.textContent = "Enregistrer le message";
+            save.addEventListener("click", () => {
+              notes[dish] = input.value.trim();
+              delete drafts[dish];
+              showMessage("Message enregistré");
+              render();
+            });
+            editor.appendChild(save);
+          }
+          content.appendChild(editor);
+        }
+        const status = document.createElement("span");
+        status.className = "status" + (owner ? " taken" : "");
+        status.textContent = owner ? "✓ Réservé par " + owner : "Disponible";
+        const btn = document.createElement("button");
+        if (!owner) {
+          btn.textContent = "Réserver";
+          btn.disabled = current === "";
+          btn.addEventListener("click", () => {
+            if (!current) return;
+            reservations[dish] = current;
+            notes[dish] = (drafts[dish] || "").trim();
+            delete drafts[dish];
+            showMessage("🎉 " + current + " apporte : " + dish);
+            render();
+          });
+        } else if (isMine) {
+          btn.textContent = "Annuler";
+          btn.className = "secondary";
+          btn.addEventListener("click", () => {
+            delete reservations[dish];
+            delete notes[dish];
+            delete drafts[dish];
+            showMessage("Réservation annulée : " + dish);
+            render();
+          });
+        } else {
+          btn.textContent = "Pris";
+          btn.disabled = true;
+        }
+        const right = document.createElement("div");
+        right.className = "right-group";
+        right.append(status, btn);
+        li.append(content, right);
+        ul.appendChild(li);
+      });
+      section.appendChild(ul);
+      if (cat.title === "Autres idées") {
+        const form = document.createElement("form");
+        form.className = "custom-form";
+        const label = document.createElement("label");
+        label.textContent = "Vous apportez autre chose ?";
+        const item = document.createElement("input");
+        item.required = true;
+        item.maxLength = 80;
+        item.placeholder = "Nom du plat, de la boisson…";
+        label.appendChild(item);
+        const noteLabel = document.createElement("label");
+        noteLabel.textContent = "Message facultatif";
+        const note = document.createElement("textarea");
+        note.rows = 2;
+        note.maxLength = 500;
+        note.placeholder = "Un petit détail pour les invités…";
+        noteLabel.appendChild(note);
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.textContent = "Ajouter et réserver";
+        submit.disabled = !current;
+        const hint = document.createElement("p");
+        hint.className = "notice";
+        hint.textContent = current ? "Votre proposition sera ajoutée à la liste." : "Sélectionnez votre nom en haut pour ajouter une proposition.";
+        form.append(label, noteLabel, submit, hint);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const value = item.value.trim();
+          if (!current || !value) return;
+          const allItems = [...categories.flatMap(category => category.items), ...customItems];
+          if (allItems.some(existing => existing.toLocaleLowerCase("fr") === value.toLocaleLowerCase("fr"))) {
+            showMessage("Cet élément est déjà dans la liste.");
+            return;
+          }
+          customItems.push(value);
+          reservations[value] = current;
+          notes[value] = note.value.trim();
+          showMessage("🎉 Proposition ajoutée : " + value);
+          render();
+        });
+        section.appendChild(form);
+      }
+      menu.appendChild(section);
+    });
+    updateProgress();
+  }
+  guestSelect.addEventListener("change", render);
+  render();
+</script>
+</body>
+</html>
+
+
