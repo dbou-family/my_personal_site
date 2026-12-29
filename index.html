@@ -329,7 +329,14 @@
   .custom-form { display: grid; gap: 10px; }
   .custom-form label { margin: 0; }
   .custom-form button { justify-self: start; }
-  .finish-area { margin-top: 20px; text-align: center; }
+  .save-shortcut {
+    position: fixed; top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px)); z-index: 5;
+    box-shadow: 0 5px 18px rgba(0,0,0,.4);
+  }
+  @media (max-width: 700px) {
+    main { padding-top: 62px; }
+  }
   dialog {
     width: min(520px, 92vw); max-height: 85vh; overflow: auto;
     background: var(--bg-mid); color: var(--text); border: 1px solid var(--gold);
@@ -429,6 +436,7 @@
 </style>
 </head>
 <body>
+<button type="button" class="save-shortcut" id="finish">💾 Sauvegarder</button>
 <main>
   <div class="party-lights" aria-hidden="true">
     <span style="--bulb:#ff708d;--bulb-glow:rgba(255,112,141,.55);--delay:-.2s"></span><span style="--bulb:#ffe071;--bulb-glow:rgba(255,224,113,.55);--delay:-1s"></span><span style="--bulb:#7ee0a8;--bulb-glow:rgba(126,224,168,.5);--delay:-.5s"></span><span style="--bulb:#8bbaff;--bulb-glow:rgba(139,186,255,.55);--delay:-1.4s"></span><span style="--bulb:#ff9ee2;--bulb-glow:rgba(255,158,226,.5);--delay:-.8s"></span><span style="--bulb:#ffe071;--bulb-glow:rgba(255,224,113,.55);--delay:-1.7s"></span><span style="--bulb:#7ee0a8;--bulb-glow:rgba(126,224,168,.5);--delay:-.3s"></span>
@@ -471,9 +479,6 @@
   </div>
 
   <div id="menu"></div>
-  <div class="finish-area">
-    <button type="button" id="finish">Terminer la visite</button>
-  </div>
 </main>
 
 <dialog id="save-dialog" aria-labelledby="save-title">
