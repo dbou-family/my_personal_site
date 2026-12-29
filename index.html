@@ -433,6 +433,42 @@
     li { flex-direction: column; align-items: flex-start; gap: 8px; }
     .right-group { width: 100%; justify-content: space-between; }
   }
+  @media (max-width: 600px) {
+    body {
+      padding-left: max(10px, env(safe-area-inset-left, 0px));
+      padding-right: max(10px, env(safe-area-inset-right, 0px));
+      background-attachment: scroll;
+    }
+    main { padding: 60px 0 32px; }
+    header { margin-bottom: 18px; }
+    h1 { font-size: clamp(1.75rem, 8vw, 2.3rem); line-height: 1.15; }
+    h2 { font-size: 1.2rem; gap: 7px; }
+    .subtitle { font-size: .9rem; margin-top: 8px; }
+    .badge { font-size: .68rem; padding: 5px 10px; margin-bottom: 9px; }
+    .party-lights { margin: -12px auto 10px; height: 24px; }
+    .party-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .party-card { min-height: 92px; border-radius: 12px; }
+    .party-emoji { font-size: 2.5rem; }
+    .party-caption { font-size: .66rem; bottom: 5px; }
+    .toast-banner { margin-bottom: 14px; padding: 9px; font-size: .8rem; }
+    .category-section, .card { padding: 13px 12px; margin-bottom: 14px; border-radius: 13px; }
+    li { flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 4px; }
+    .dish-content { flex: 0 1 auto; }
+    .dish-name { font-size: .94rem; }
+    .right-group { width: 100%; justify-content: space-between; gap: 8px; }
+    .status, .notice { font-size: .8rem; }
+    button { min-height: 44px; padding: 9px 13px; }
+    .save-shortcut { top: max(8px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); font-size: .85rem; }
+    select, input, textarea { font-size: 16px; }
+    dialog { padding: 16px; width: min(94vw, 520px); }
+    .dialog-actions { gap: 8px; }
+  }
+  @media (max-width: 360px) {
+    .right-group { align-items: flex-start; flex-direction: column; }
+    .right-group button { width: 100%; }
+    .party-card { min-height: 82px; }
+    .party-emoji { font-size: 2.1rem; }
+  }
 </style>
 </head>
 <body>
