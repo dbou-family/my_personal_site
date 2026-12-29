@@ -329,6 +329,8 @@
   .custom-form { display: grid; gap: 10px; }
   .custom-form label { margin: 0; }
   .custom-form button { justify-self: start; }
+  .backup-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+  .backup-actions a { color: var(--gold); font-size: .88rem; }
 
   .status {
     font-size: 0.82rem;
@@ -444,6 +446,12 @@
       <option value="Tata Lulu">Tata Lulu</option>
     </select>
     <p class="notice">Sélectionnez votre nom, puis réservez le plat dans la liste ci-dessous. Pour annuler une réservation, cliquez sur « Annuler » à côté du plat.</p>
+    <div class="backup-actions">
+      <button type="button" id="export-data">Exporter les données</button>
+      <button type="button" id="load-data">Charger GitHub</button>
+      <a href="https://github.com/dbou-family/my_personal_site/edit/main/reservations-reveillon-2027.json" target="_blank" rel="noopener noreferrer">Mettre à jour le fichier GitHub</a>
+    </div>
+    <p class="notice" id="backup-status" role="status">Les modifications sont enregistrées dans ce navigateur. Pour les partager, exportez les données puis publiez le fichier sur GitHub.</p>
 
     <div class="progress-wrap">
       <div class="progress-label">
@@ -480,6 +488,62 @@
   const message = document.getElementById("message");
   const progressText = document.getElementById("progress-text");
   const progressFill = document.getElementById("progress-fill");
+  const storageKey = "reveillon-2027-reservations-v1";
+  const dataUrl = "https://raw.githubusercontent.com/dbou-family/my_personal_site/main/reservations-reveillon-2027.json";
+  const backupStatus = document.getElementById("backup-status");
+  function snapshot() {
+    return { version: 1, reservations: { ...reservations }, notes: { ...notes }, customItems: [...customItems] };
+  }
+  function saveLocally() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(snapshot()));
+      backupStatus.textContent = "Sauvegardé dans ce navigateur. Exportez puis publiez le fichier GitHub pour le partager.";
+    } catch {
+      backupStatus.textContent = "Sauvegarde locale indisponible. Exportez les données pour les conserver.";
+    }
+  }
+  function mergeData(data, keepExisting) {
+    if (!data || data.version !== 1 || !data.reservations || typeof data.reservations !== "object") throw new Error("Format invalide");
+    const guests = Array.from(guestSelect.options).map(option => option.value).filter(Boolean);
+    const standard = categories.flatMap(category => category.items);
+    const incomingCustom = Array.isArray(data.customItems) ? data.customItems.filter(item => typeof item === "string" && item.trim() && item.length <= 80) : [];
+    for (const dish of [...standard, ...incomingCustom]) {
+      if (keepExisting && Object.prototype.hasOwnProperty.call(reservations, dish)) continue;
+      if (!guests.includes(data.reservations[dish])) continue;
+      if (!standard.includes(dish) && !customItems.includes(dish)) customItems.push(dish);
+      reservations[dish] = data.reservations[dish];
+      notes[dish] = typeof data.notes?.[dish] === "string" ? data.notes[dish].slice(0, 500) : "";
+    }
+  }
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) mergeData(JSON.parse(saved), false);
+  } catch {
+    backupStatus.textContent = "Impossible de lire la sauvegarde locale. Vous pouvez charger GitHub.";
+  }
+  document.getElementById("export-data").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(snapshot(), null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "reservations-reveillon-2027.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    backupStatus.textContent = "Fichier exporté. Publiez son contenu dans le fichier GitHub pour partager les réservations.";
+  });
+  document.getElementById("load-data").addEventListener("click", async () => {
+    backupStatus.textContent = "Chargement depuis GitHub…";
+    try {
+      const response = await fetch(dataUrl, { cache: "no-store" });
+      if (!response.ok) throw new Error("GitHub indisponible");
+      mergeData(await response.json(), true);
+      saveLocally();
+      render();
+      backupStatus.textContent = "Données GitHub ajoutées. Les réservations locales existantes ont été conservées.";
+    } catch {
+      backupStatus.textContent = "Impossible de charger le fichier GitHub. Vérifiez la connexion et réessayez.";
+    }
+  });
   let msgTimer = null;
   function showMessage(text) {
     message.textContent = text;
@@ -538,6 +602,7 @@
             save.textContent = "Enregistrer le message";
             save.addEventListener("click", () => {
               notes[dish] = input.value.trim();
+              saveLocally();
               delete drafts[dish];
               showMessage("Message enregistré");
               render();
@@ -557,6 +622,7 @@
             if (!current) return;
             reservations[dish] = current;
             notes[dish] = (drafts[dish] || "").trim();
+            saveLocally();
             delete drafts[dish];
             showMessage("🎉 " + current + " apporte : " + dish);
             render();
@@ -569,6 +635,7 @@
             delete notes[dish];
             delete drafts[dish];
             showMessage("Réservation annulée : " + dish);
+            saveLocally();
             render();
           });
         } else {
@@ -619,6 +686,7 @@
           customItems.push(value);
           reservations[value] = current;
           notes[value] = note.value.trim();
+          saveLocally();
           showMessage("🎉 Proposition ajoutée : " + value);
           render();
         });
