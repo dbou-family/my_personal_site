@@ -17,7 +17,7 @@
   const syncStatus = document.getElementById("backup-status");
   const syncButton = document.getElementById("finish");
   const storageKey = "reveillon-2027-reservations-v1";
-  const apiUrl = "https://my-personal-site.dbou-family.workers.dev/api/reservations";
+  const apiUrl = "https://my-personal-site-evp.pages.dev/api/reservations";
   const reservations = Object.create(null);
   const notes = Object.create(null);
   const drafts = Object.create(null);
